@@ -205,10 +205,16 @@ footer{background:#150e0a}
 body[data-route=planning] .hph{background-image:url(img/massage.jpg)}
 body[data-route=tarifs] .hph{background-image:url(img/cabine.jpg)}
 body[data-route=boutique] .hph{display:none!important}body[data-route=boutique] .hg{min-height:0}body[data-route=boutique] .hg>div{padding:30px 0 34px}
-body[data-route=about] .hph{background-image:url(img/petales.jpg);background-position:center 30%}
+body[data-route=about] .hph{background-image:url(img/jardin.jpg);background-position:center 60%}
 body[data-route=admin] .hph,body[data-route=compte] .hph{display:none}
 .hero{background:radial-gradient(ellipse 70% 100% at 80% 50%,#6e4329 0%,#3a2417 45%,#170f0a 100%)}
 .sph{width:calc(100% + 48px);margin:-24px -24px 18px;aspect-ratio:3/2;background:center/cover no-repeat;border-radius:6px 6px 0 0}
 .portrait img{object-fit:cover;object-position:center 20%}
 @media(max-width:760px){.hph{width:100%;aspect-ratio:16/9;margin:6px 0 18px;justify-self:stretch}}
 @media(max-width:600px){.hph{display:block!important;aspect-ratio:2/1;margin:0 0 14px}}
+
+/* photo du haut de page plus discrète */
+.hph{width:min(100%,250px);margin:22px 0}
+.hg{min-height:min(36vh,330px)}
+@media(max-width:760px){.hph{width:100%;aspect-ratio:3/1;margin:4px 0 14px}}
+@media(max-width:600px){.hph{aspect-ratio:3/1}}

@@ -30,14 +30,14 @@ export const CLASSES = {
     flow: [["Gommage corporel", 30], ["Massage Expérience", 60]],
   },
   "Gommage Sublime": {
-    sub: "Gommage de Bali · 40 min", level: "Solo", intensity: 1,
+    img: "fleurs.jpg", sub: "Gommage de Bali · 40 min", level: "Solo", intensity: 1,
     prices: [[40, 9000]],
     pitch: "La peau se renouvelle sans cesse : le gommage est un soin essentiel. L'exfoliation stimule la micro-circulation, illumine le teint et affine le grain de peau. Parfait aussi avant l'exposition au soleil, pour préparer la peau. Produit importé de Bali.",
     zones: { bras: 3, quadriceps: 3, mollets: 3, dos: 3, epaules: 2, ischios: 2, fessiers: 2, pectoraux: 2, abdos: 2, obliques: 1, adducteurs: 1, lombaires: 2 },
     flow: [["Préparation de la peau", 5], ["Exfoliation du corps", 28], ["Rinçage et hydratation", 7]],
   },
   "Réflexologie plantaire": {
-    sub: "Les pieds, carte du corps · 30 ou 60 min", level: "Solo", intensity: 2,
+    img: "pied.jpg", sub: "Les pieds, carte du corps · 30 ou 60 min", level: "Solo", intensity: 2,
     prices: [[30, 4000], [60, 7000]],
     pitch: "Des pressions ciblées sur les zones réflexes des pieds, pour rééquilibrer le corps et soutenir ses capacités naturelles d'autorégulation. Issue des médecines douces et de la tradition chinoise, qui voit dans le pied une cartographie du corps : chaque zone répond à un organe.",
     zones: { mollets: 3 },
@@ -51,7 +51,7 @@ export const CLASSES = {
     flow: [["Préparation du bain floral", 5], ["Bain au lait de coco", 25]],
   },
   "Rituel Romance": {
-    img: "bain.jpg", sub: "À deux · bain sonore, massage, bain", level: "Duo", intensity: 3,
+    img: "bol.jpg", sub: "À deux · bain sonore, massage, bain", level: "Duo", intensity: 3,
     prices: [[120, 20000]],
     pitch: "Un soin signature bluebamboo conçu pour partager à deux un moment de bien-être hors du temps. Bain sonore, Massage Expérience en duo, puis bain floral au lait de coco. Une bouteille de champagne ou de jus vous est offerte. Le prix est pour le couple.",
     zones: { dos: 3, epaules: 3, lombaires: 2, bras: 2, quadriceps: 2, ischios: 2, mollets: 2, pectoraux: 1, fessiers: 1 },
