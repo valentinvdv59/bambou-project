@@ -9,21 +9,21 @@ export const ZONES = {
 
 export const CLASSES = {
   "Massage Expérience": {
-    sub: "Sur mesure · 30, 60 ou 90 min", level: "Solo", intensity: 3, credit: 60,
+    img: "massage.jpg", sub: "Sur mesure · 30, 60 ou 90 min", level: "Solo", intensity: 3, credit: 60,
     prices: [[30, 5000], [60, 8000], [90, 11000]],
     pitch: "Un massage sur mesure avec une approche holistique, dédié au bien-être global du corps. Chaque soin est personnalisé selon tes besoins : un vrai retour à soi, une relaxation profonde, un relâchement des tensions et un rééquilibrage énergétique. Un éveil des sens, comme un voyage intérieur.",
     zones: { dos: 3, epaules: 3, lombaires: 3, bras: 2, quadriceps: 2, ischios: 2, mollets: 2, fessiers: 1, pectoraux: 1, adducteurs: 1 },
     flow: [["Accueil et échange sur tes besoins", 5], ["Dos, nuque et épaules", 22], ["Jambes et pieds", 15], ["Bras, mains et décolleté", 12], ["Retour au calme", 6]],
   },
   "Rituel Holistique & Massage": {
-    sub: "Soin signature · intention, massage, oracle", level: "Solo", intensity: 2,
+    img: "petales.jpg", sub: "Soin signature · intention, massage, oracle", level: "Solo", intensity: 2,
     prices: [[90, 11100]],
     pitch: "Le soin signature bluebamboo, qui allie bien-être du corps, énergie et intention. Tu repars avec ta bougie, empreinte de ce moment, à rallumer chez toi comme un rappel de ton intention et de cette connexion à toi-même. Un rituel qui se prolonge avec toi.",
     zones: { dos: 3, epaules: 3, lombaires: 2, bras: 2, quadriceps: 2, ischios: 2, mollets: 2, pectoraux: 1, fessiers: 1 },
     flow: [["Rituel d'intention : cercle de parole et bougie", 15], ["Massage holistique, harmonisation de l'énergie", 60], ["Tirage d'oracle, message de guidance", 15]],
   },
   "Gommage & Massage": {
-    sub: "Formule peau douce · 90 min", level: "Solo", intensity: 3,
+    img: "cabine.jpg", sub: "Formule peau douce · 90 min", level: "Solo", intensity: 3,
     prices: [[90, 12000]],
     pitch: "Le gommage stimule la micro-circulation, élimine les cellules mortes et affine le grain de peau. Puis le Massage Expérience prend le relais pour détendre les muscles, relancer la circulation de l'énergie et t'emmener vers une relaxation profonde.",
     zones: { dos: 3, epaules: 3, bras: 3, quadriceps: 3, mollets: 3, ischios: 2, lombaires: 2, fessiers: 2, pectoraux: 2, adducteurs: 1, abdos: 1 },
@@ -44,14 +44,14 @@ export const CLASSES = {
     flow: [["Accueil et bain de pieds", 5], ["Détente du pied et de la cheville", 10], ["Pressions sur les zones réflexes", 35], ["Retour au calme", 10]],
   },
   "Bain au lait de coco": {
-    sub: "Bain floral nourrissant · 30 min", level: "Solo", intensity: 0,
+    img: "bain.jpg", sub: "Bain floral nourrissant · 30 min", level: "Solo", intensity: 0,
     prices: [[30, 4500]],
     pitch: "Un bain floral au lait de coco aux vertus nourrissantes, qui enveloppe la peau de douceur. À prendre seul ou en prolongement d'un massage, pour rester encore un peu dans la bulle.",
     zones: { epaules: 1, pectoraux: 1, bras: 1, abdos: 1, obliques: 1, dos: 1, lombaires: 1, fessiers: 1, quadriceps: 1, ischios: 1, adducteurs: 1, mollets: 1 },
     flow: [["Préparation du bain floral", 5], ["Bain au lait de coco", 25]],
   },
   "Rituel Romance": {
-    sub: "À deux · bain sonore, massage, bain", level: "Duo", intensity: 3,
+    img: "bain.jpg", sub: "À deux · bain sonore, massage, bain", level: "Duo", intensity: 3,
     prices: [[120, 20000]],
     pitch: "Un soin signature bluebamboo conçu pour partager à deux un moment de bien-être hors du temps. Bain sonore, Massage Expérience en duo, puis bain floral au lait de coco. Une bouteille de champagne ou de jus vous est offerte. Le prix est pour le couple.",
     zones: { dos: 3, epaules: 3, lombaires: 2, bras: 2, quadriceps: 2, ischios: 2, mollets: 2, pectoraux: 1, fessiers: 1 },

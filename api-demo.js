@@ -2,7 +2,7 @@
 // Les règles (crédits, liste d'attente, annulation tardive) reprennent celles de la base Supabase.
 
 import { CLASSES } from "./classes.js";
-const KEY = "bambou-demo-v2";
+const KEY = "bambou-demo-v3";
 const creditOk = (c) => CLASSES[c.type]?.credit === c.duration_min;
 const DAY = 864e5;
 const uid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
@@ -128,7 +128,7 @@ function seed() {
     const due = e.recurrence === "monthly" || (e.recurrence === "yearly" && diff % 12 === 0) || (e.recurrence === "once" && diff === 0);
     const day = new Date(m.getFullYear(), m.getMonth(), 5); if (due && e.amount && day <= now) tx.push({ id: uid(), account_id: acc.id, date: ymd(day), label: (e.recurrence === "once" ? "VIR " : "PRLV ") + e.label.toUpperCase(), amount: -e.amount, category: e.category });
   }
-  return { profiles, classes, bookings, payments, packs, settings: { id: 1, cancel_hours: 12, timezone: "Europe/Paris", machines: 1, about_name: "", about_role: "Fondatrice et praticienne bien-être", about_lead: "", about_story: "", about_photo: "", instagram: "@bluebamboo_spa", shop_ship: true, shop_shipping_cents: 690, shop_free_from_cents: 6000 }, products, orders, fin: { expenses, accounts: [acc, acc2], bank_tx: tx }, kv: {}, me: null, pendingLogin: null };
+  return { profiles, classes, bookings, payments, packs, settings: { id: 1, cancel_hours: 12, timezone: "Europe/Paris", machines: 1, about_name: "", about_role: "Fondatrice et praticienne bien-être", about_lead: "", about_story: "", about_photo: "img/fondatrice.jpg", instagram: "@bluebamboo_spa", shop_ship: true, shop_shipping_cents: 690, shop_free_from_cents: 6000 }, products, orders, fin: { expenses, accounts: [acc, acc2], bank_tx: tx }, kv: {}, me: null, pendingLogin: null };
 }
 
 export async function createApi() {

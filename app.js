@@ -166,7 +166,7 @@ async function pay(kind, ref, back) {
 
 /* ---------- Tarifs ---------- */
 async function vTarifs() {
-  const carte = Object.entries(CLASSES).map(([t, I]) => `<div class="card soin"><h3>${esc(t)}</h3><p class="muted" style="margin:4px 0 10px">${esc(I.sub)}</p><p class="sp">${esc(I.pitch)}</p>
+  const carte = Object.entries(CLASSES).map(([t, I]) => `<div class="card soin">${I.img ? `<div class="sph" style="background-image:url(img/${I.img})"></div>` : ""}<h3>${esc(t)}</h3><p class="muted" style="margin:4px 0 10px">${esc(I.sub)}</p><p class="sp">${esc(I.pitch)}</p>
     <div class="pl">${I.prices.map(([m, c]) => `<span><b>${m >= 120 ? m / 60 + " h" : m + " min"}</b>${eur(c)}</span>`).join("")}</div>
     <button class="btn ghost sm" style="margin-top:14px" data-soin="${esc(t)}" data-go="1">Voir les créneaux</button></div>`).join("");
   const packs = S.packs.filter((p) => p.active);
