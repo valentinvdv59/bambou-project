@@ -204,7 +204,7 @@ footer{background:#150e0a}
 .hph{width:min(100%,380px);aspect-ratio:4/5;justify-self:end;margin:28px 0;border-radius:4px;background:#2a1c14 center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 body[data-route=planning] .hph{background-image:url(img/massage.jpg)}
 body[data-route=tarifs] .hph{background-image:url(img/cabine.jpg)}
-body[data-route=boutique] .hph{background-image:url(img/bain.jpg);background-position:30% center}
+body[data-route=boutique] .hph{display:none!important}body[data-route=boutique] .hg{min-height:0}body[data-route=boutique] .hg>div{padding:30px 0 34px}
 body[data-route=about] .hph{background-image:url(img/petales.jpg);background-position:center 30%}
 body[data-route=admin] .hph,body[data-route=compte] .hph{display:none}
 .hero{background:radial-gradient(ellipse 70% 100% at 80% 50%,#6e4329 0%,#3a2417 45%,#170f0a 100%)}
