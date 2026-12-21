@@ -80,7 +80,7 @@ function grid(from, adm) {
       const s = past ? "past" : mine === "booked" ? "mine" : mine === "waitlist" || mine === "pending" ? "wait" : full ? "full" : low ? "low" : "open";
       const info = adm ? `${c.taken}/${c.capacity} inscrits${c.waiting ? " · " + c.waiting + " en attente" : ""}`
         : past ? (mine === "booked" ? "Terminée · tu y étais" : "Terminée")
-        : mine === "waitlist" ? "Liste d'attente" : mine === "booked" ? "Inscrit·e" : mine === "pending" ? "Paiement en cours" : full ? (CLASSES[c.type]?.credit === c.duration_min ? "Réservé · liste d'attente" : "Déjà réservé") : c.capacity === 1 ? "Disponible" : low ? (left === 1 ? "Dernière place" : `Plus que ${left} places`) : plural(left, "place libre", "places libres");
+        : mine === "waitlist" ? "Liste d'attente" : mine === "booked" ? "Inscrit·e" : mine === "pending" ? "Paiement en cours" : full ? (CLASSES[c.type]?.credit === c.duration_min ? "Réservé · attente" : "Déjà réservé") : c.capacity === 1 ? "Disponible" : low ? (left === 1 ? "Dernière place" : `Plus que ${left} places`) : plural(left, "place libre", "places libres");
       h += `<button class="cls s-${s}" data-${adm ? "roster" : "c"}="${c.id}"><b>${hm(st)}</b><span class="t">${esc(c.type)}</span><small>${c.coach ? esc(c.coach) + " · " : ""}${c.duration_min} min · ${eur(c.price_cents)}</small><span class="st">${info}</span><div class="meter"><i style="width:${Math.min(100, (c.taken / c.capacity) * 100)}%"></i></div></button>`;
     }
     h += "</div>";

@@ -2,7 +2,7 @@
 // Les règles (crédits, liste d'attente, annulation tardive) reprennent celles de la base Supabase.
 
 import { CLASSES } from "./classes.js";
-const KEY = "bambou-demo-v1";
+const KEY = "bambou-demo-v2";
 const creditOk = (c) => CLASSES[c.type]?.credit === c.duration_min;
 const DAY = 864e5;
 const uid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
@@ -24,13 +24,14 @@ function seed() {
     { id: "carte5", name: "Carte 5 massages", credits: 5, price_cents: 37500, note: "Massage Expérience 60 min · valable 6 mois", one_per_client: false, active: true, sort: 1 },
     { id: "carte10", name: "Carte 10 massages", credits: 10, price_cents: 70000, note: "Massage Expérience 60 min · valable 12 mois", one_per_client: false, active: true, sort: 2 },
   ];
-  const TPL = [ // [jour 0=lundi, heure, soin, durée, attractivité] : une praticienne, une cabine, fermé le dimanche
-    [0, "10:00", "Massage Expérience", 60, 0.5], [0, "14:00", "Réflexologie plantaire", 60, 0.4], [0, "17:00", "Massage Expérience", 90, 0.6],
-    [1, "10:00", "Gommage Sublime", 40, 0.4], [1, "11:30", "Massage Expérience", 30, 0.45], [1, "14:00", "Rituel Holistique & Massage", 90, 0.6], [1, "17:30", "Massage Expérience", 60, 0.8],
-    [2, "10:00", "Massage Expérience", 60, 0.55], [2, "14:00", "Gommage & Massage", 90, 0.6], [2, "16:00", "Bain au lait de coco", 30, 0.35], [2, "17:30", "Massage Expérience", 60, 0.85],
-    [3, "10:00", "Réflexologie plantaire", 30, 0.4], [3, "11:00", "Massage Expérience", 60, 0.5], [3, "14:00", "Massage Expérience", 90, 0.6], [3, "17:30", "Rituel Holistique & Massage", 90, 0.75],
-    [4, "10:00", "Massage Expérience", 60, 0.6], [4, "14:00", "Gommage & Massage", 90, 0.7], [4, "16:00", "Massage Expérience", 60, 0.75], [4, "18:00", "Rituel Romance", 120, 0.85],
-    [5, "09:30", "Massage Expérience", 60, 0.9], [5, "11:00", "Rituel Holistique & Massage", 90, 0.85], [5, "14:00", "Bain au lait de coco", 30, 0.6], [5, "15:00", "Gommage & Massage", 90, 0.85], [5, "17:30", "Rituel Romance", 120, 0.95],
+  const TPL = [ // [jour 0=lundi, heure, soin, durée, attractivité] : une cabine, les mêmes heures de début chaque jour, fermé le dimanche
+    // 10:00 massage du matin · 12:00 soin court · 14:30 rituel ou formule 90 min · 16:30 massage · 18:30 massage du soir (Rituel Romance le vendredi et le samedi)
+    [0, "10:00", "Massage Expérience", 60, 0.5], [0, "12:00", "Réflexologie plantaire", 30, 0.35], [0, "14:30", "Gommage & Massage", 90, 0.45], [0, "16:30", "Massage Expérience", 90, 0.5], [0, "18:30", "Massage Expérience", 60, 0.7],
+    [1, "10:00", "Massage Expérience", 60, 0.5], [1, "12:00", "Gommage Sublime", 40, 0.35], [1, "14:30", "Rituel Holistique & Massage", 90, 0.5], [1, "16:30", "Massage Expérience", 60, 0.55], [1, "18:30", "Massage Expérience", 60, 0.75],
+    [2, "10:00", "Massage Expérience", 60, 0.5], [2, "12:00", "Bain au lait de coco", 30, 0.35], [2, "14:30", "Gommage & Massage", 90, 0.5], [2, "16:30", "Réflexologie plantaire", 60, 0.45], [2, "18:30", "Massage Expérience", 60, 0.75],
+    [3, "10:00", "Massage Expérience", 60, 0.5], [3, "12:00", "Réflexologie plantaire", 30, 0.35], [3, "14:30", "Rituel Holistique & Massage", 90, 0.55], [3, "16:30", "Massage Expérience", 90, 0.55], [3, "18:30", "Massage Expérience", 60, 0.75],
+    [4, "10:00", "Massage Expérience", 60, 0.55], [4, "12:00", "Gommage Sublime", 40, 0.4], [4, "14:30", "Gommage & Massage", 90, 0.6], [4, "16:30", "Massage Expérience", 60, 0.65], [4, "18:30", "Rituel Romance", 120, 0.8],
+    [5, "10:00", "Massage Expérience", 60, 0.75], [5, "12:00", "Bain au lait de coco", 30, 0.5], [5, "14:30", "Rituel Holistique & Massage", 90, 0.75], [5, "16:30", "Massage Expérience", 90, 0.75], [5, "18:30", "Rituel Romance", 120, 0.9],
   ];
   const COACH = [""];
   const classes = [], bookings = [], payments = [];
@@ -56,8 +57,8 @@ function seed() {
     const t = new Date(c.starts_at), isPast = t < now, ahead = (t - now) / DAY;
     // un client actif reste tant que sa période de fréquentation dure, ou qu'il lui reste des crédits à utiliser
     const pool = profiles.filter((p) => !p.is_admin && new Date(p.created_at) <= t && (traits[p.id].until > t.getTime() || p.credits > 0));
-    const factor = (isPast ? 1 : 0.55 * Math.max(0.2, 1 - ahead / 12)) * Math.min(1.1, 0.7 + (t - start) / (150 * DAY) * 0.4);
-    const picked = pool.filter((p) => rnd() < (traits[p.id].rate * c.pop * factor) / 40).sort(() => rnd() - 0.5);
+    const factor = (isPast ? 1 : 0.3 * Math.max(0.2, 1 - ahead / 12)) * Math.min(1.1, 0.7 + (t - start) / (150 * DAY) * 0.4);
+    const picked = pool.filter((p) => rnd() < (traits[p.id].rate * c.pop * factor) / 55).sort(() => rnd() - 0.5);
     picked.forEach((p, i) => {
       const at = t.getTime() - (1 + rnd() * 4) * DAY;
       if (i >= c.capacity) return;
